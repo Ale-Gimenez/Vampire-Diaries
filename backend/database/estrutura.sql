@@ -1,9 +1,21 @@
 CREATE DATABASE tvd;
 USE tvd;
 
+CREATE TABLE arquivos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    url_original VARCHAR(1000) NULL,
+    caminho_local VARCHAR(500) NULL,
+    nome_original VARCHAR(255) NOT NULL,
+    mime_type VARCHAR(100) NULL,
+    tamanho BIGINT NULL,
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE familias (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL
+    nome VARCHAR(100) NOT NULL,
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE personagens (
@@ -11,31 +23,41 @@ CREATE TABLE personagens (
     nome VARCHAR(100) NOT NULL,
     familia_id INT NULL,
     descricao TEXT,
-    FOREIGN KEY (familia_id) REFERENCES familias(id)
+    arquivo_id INT NULL,
+    FOREIGN KEY (familia_id) REFERENCES familias(id),
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE tipos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    historia_origem TEXT
+    historia_origem TEXT,
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE poderes (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    descricao TEXT
+    descricao TEXT,
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE vulnerabilidades (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    descricao TEXT
+    descricao TEXT,
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE lugares (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    descricao TEXT
+    descricao TEXT,
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE personagem_tipos (
@@ -75,13 +97,17 @@ CREATE TABLE relacionamentos (
     personagem1_id INT,
     personagem2_id INT,
     tipo_relacao VARCHAR(50), -- irmão, namorado, inimigo, pai, mãe...
+    arquivo_id INT NULL,
     FOREIGN KEY (personagem1_id) REFERENCES personagens(id),
-    FOREIGN KEY (personagem2_id) REFERENCES personagens(id)
+    FOREIGN KEY (personagem2_id) REFERENCES personagens(id),
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE linhagens_doppelganger (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100)
+    nome VARCHAR(100),
+    arquivo_id INT NULL,
+    FOREIGN KEY (arquivo_id) REFERENCES arquivos(id)
 );
 
 CREATE TABLE personagem_doppelganger (
