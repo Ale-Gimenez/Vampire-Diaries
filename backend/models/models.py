@@ -1,6 +1,6 @@
-from sqlalchemy import Column, Integer, Text, String, Text, ForeignKey, BigInteger, text, TIMESTAMP
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, BigInteger, text, TIMESTAMP
 from sqlalchemy.orm import relationship, Mapped, mapped_columns
-from database import Base
+from database.database import Base
 
 class Arquivos(Base):
     __tablename__ = "arquivos"
