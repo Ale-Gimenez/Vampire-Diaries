@@ -10,8 +10,8 @@ from models.relacionamentos_model import RelacionamentosModel
 from models.linhagensd_model import LinhagensDoppelgangerModel
 
 # Importando models das tabelas de "ligação"
+from models.personagemlugar_model import PersonagemLugaresModel
+from models.personagemdoppel_model import PersonagemDoppelgangerModel
 from models.personagemtipos_models import PersonagemTiposModel
 from models.tipopoderes_model import TipoPoderesModel
 from models.tipovulnerabilidades_model import TipoVulnerabilidadesModel
-from models.personagemlugar_model import PersonagemLugaresModel
-from models.personagemdoppel_model import PersonagemDoppelgangerModel
