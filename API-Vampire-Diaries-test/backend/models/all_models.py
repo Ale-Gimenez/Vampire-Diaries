@@ -1,0 +1,17 @@
+# Importando models das tabelas principais
+from models.arquivos_model import ArquivosModel
+from models.familias_model import FamiliasModel
+from models.personagens_model import PersonagensModel
+from models.tipos_model import TiposModel
+from models.poderes_model import PoderesModel
+from models.vulnerabilidades_model import VulnerabilidadesModel
+from models.lugares_model import LugaresModel
+from models.relacionamentos_model import RelacionamentosModel
+from models.linhagensd_model import LinhagensDoppelgangerModel
+
+# Importando models das tabelas de "ligação"
+from models.personagemlugar_model import PersonagemLugaresModel
+from models.personagemdoppel_model import PersonagemDoppelgangerModel
+from models.personagemtipos_models import PersonagemTiposModel
+from models.tipopoderes_model import TipoPoderesModel
+from models.tipovulnerabilidades_model import TipoVulnerabilidadesModel
