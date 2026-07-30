@@ -8,5 +8,5 @@ class FamiliasModel(Base):
     nome = Column(String(100), nullable=False)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    personagens = relationship("Personagens", back_populates="familia")
+    arquivo = relationship("ArquivosModel")
+    personagens = relationship("PersonagensModel", back_populates="familia")

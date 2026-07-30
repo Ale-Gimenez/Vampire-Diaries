@@ -1,14 +1,14 @@
 from fastapi import APIRouter
 
-from backend.api.V1.routes import arquivos
-from backend.api.V1.routes import familia
-from backend.api.V1.routes import personagem
-from backend.api.V1.routes import tipo
-from backend.api.V1.routes import lugar
-from backend.api.V1.routes import poder
-from backend.api.V1.routes import vulnerabilidade
-from backend.api.V1.routes import doppelganger
-from backend.api.V1.routes import relacionamento
+from api.V1.routes import arquivos
+from api.V1.routes import familia
+from api.V1.routes import personagem
+from api.V1.routes import tipo
+from api.V1.routes import lugar
+from api.V1.routes import poder
+from api.V1.routes import vulnerabilidade
+from api.V1.routes import doppelganger
+from api.V1.routes import relacionamento
 
 api_router = APIRouter()
 

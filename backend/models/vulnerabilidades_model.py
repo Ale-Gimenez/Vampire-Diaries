@@ -9,5 +9,5 @@ class VulnerabilidadesModel(Base):
     descricao = Column(Text)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    tipos = relationship("Tipos", secondary="tipo_vulnerabilidades", back_populates="vulnerabilidades")
+    arquivo = relationship("ArquivosModel")
+    tipos = relationship("TiposModel", secondary="tipo_vulnerabilidades", back_populates="vulnerabilidades")

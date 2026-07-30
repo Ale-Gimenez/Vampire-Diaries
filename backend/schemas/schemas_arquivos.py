@@ -6,10 +6,10 @@ class ArquivosResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
     url_original: str
-    caminho_local: str
+    caminho_local: Optional[str] = None
     nome_original: str
-    mime_type: str
-    tamanho: int
+    mime_type: Optional[str] = None
+    tamanho: Optional[int] = None
     criado_em: datetime
 
 class CreateArquivos(BaseModel):

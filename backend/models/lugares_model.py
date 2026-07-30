@@ -9,5 +9,5 @@ class LugaresModel(Base):
     descricao = Column(Text)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    personagens = relationship("Personagens", secondary="personagem_lugares", back_populates="lugares")
+    arquivo = relationship("ArquivosModel")
+    personagens = relationship("PersonagensModel", secondary="personagem_lugares", back_populates="lugares")

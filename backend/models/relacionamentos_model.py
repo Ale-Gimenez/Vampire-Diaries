@@ -10,6 +10,6 @@ class RelacionamentosModel(Base):
     tipo_relacao = Column(String(50))
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    personagem1 = relationship("Personagens", foreign_keys=[personagem1_id])
-    personagem2 = relationship("Personagens", foreign_keys=[personagem2_id])
+    arquivo = relationship("ArquivosModel")
+    personagem1 = relationship("PersonagensModel", foreign_keys=[personagem1_id])
+    personagem2 = relationship("PersonagensModel", foreign_keys=[personagem2_id])

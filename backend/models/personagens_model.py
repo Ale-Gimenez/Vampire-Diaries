@@ -10,8 +10,8 @@ class PersonagensModel(Base):
     familia_id = Column(Integer, ForeignKey('familias.id'), nullable=True)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
     
-    arquivo = relationship("Arquivos")
-    familia = relationship("Familias", back_populates="personagens")
-    tipos = relationship("Tipos", secondary="personagem_tipos", back_populates="personagens")
-    lugares = relationship("Lugares", secondary="personagem_lugares", back_populates="personagens")
-    doppelgangers = relationship("LinhagensDoppelganger", secondary="personagem_doppelganger", back_populates="personagens")
+    arquivo = relationship("ArquivosModel")
+    familia = relationship("FamiliasModel", back_populates="personagens")
+    tipos = relationship("TiposModel", secondary="personagem_tipos", back_populates="personagens")
+    lugares = relationship("LugaresModel", secondary="personagem_lugares", back_populates="personagens")
+    doppelgangers = relationship("LinhagensDoppelgangerModel", secondary="personagem_doppelganger", back_populates="personagens")

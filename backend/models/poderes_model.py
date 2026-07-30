@@ -9,5 +9,5 @@ class PoderesModel(Base):
     descricao = Column(Text)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    tipos = relationship("Tipos", secondary="tipo_poderes", back_populates="poderes")
+    arquivo = relationship("ArquivosModel")
+    tipos = relationship("TiposModel", secondary="tipo_poderes", back_populates="poderes")

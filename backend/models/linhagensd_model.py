@@ -8,5 +8,5 @@ class LinhagensDoppelgangerModel(Base):
     nome = Column(String(100))
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    personagens = relationship("Personagens", secondary="personagem_doppelganger", back_populates="doppelgangers")
+    arquivo = relationship("ArquivosModel")
+    personagens = relationship("PersonagensModel", secondary="personagem_doppelganger", back_populates="doppelgangers")

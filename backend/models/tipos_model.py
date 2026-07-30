@@ -9,7 +9,7 @@ class TiposModel(Base):
     historia_origem = Column(Text)
     arquivo_id = Column(Integer(), ForeignKey('arquivos.id'), nullable=True)
 
-    arquivo = relationship("Arquivos")
-    personagens = relationship("Personagens", secondary="personagem_tipos", back_populates="tipos")
-    poderes = relationship("Poderes", secondary="tipo_poderes", back_populates="tipos")
-    vulnerabilidades = relationship("Vulnerabilidades", secondary="tipo_vulnerabilidades", back_populates="tipos")
+    arquivo = relationship("ArquivosModel")
+    personagens = relationship("PersonagensModel", secondary="personagem_tipos", back_populates="tipos")
+    poderes = relationship("PoderesModel", secondary="tipo_poderes", back_populates="tipos")
+    vulnerabilidades = relationship("VulnerabilidadesModel", secondary="tipo_vulnerabilidades", back_populates="tipos")

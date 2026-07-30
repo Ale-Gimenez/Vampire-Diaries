@@ -1,10 +1,10 @@
-from collections.abc import AsyncGenerator
-from sqlalchemy.ext.asyncio import AsyncSession
+from collections.abc import Generator
+from sqlalchemy.orm import Session
 from database.database import SessionLocal
 
-async def get_session() -> AsyncGenerator[AsyncSession, None]:
-    session : AsyncSession = SessionLocal()
+def get_session() -> Generator[Session, None, None]:
+    session: Session = SessionLocal()
     try:
         yield session
     finally:
-        await session.close()
+        session.close()
