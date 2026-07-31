@@ -10,8 +10,6 @@ from api.V1.api import api_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Roda o "alembic upgrade head" apenas quando o servidor efetivamente
-    # sobe (uma vez por processo), e não sempre que o módulo é importado.
     config = Config("alembic.ini")
     command.upgrade(config, "head")
     yield
@@ -39,8 +37,4 @@ app.include_router(api_router, prefix="/api/v1")
 if __name__ == "__main__":
     import uvicorn
 
-    # reload=True aqui (chamando uvicorn.run programaticamente dentro do
-    # próprio script) causa reimportação recursiva do main.py e um loop de
-    # subprocessos. Para hot-reload em desenvolvimento, rode pelo terminal:
-    #   uvicorn main:app --reload --host 127.0.0.1 --port 8000
     uvicorn.run("main:app", host="127.0.0.1", port=8000, log_level="info")
