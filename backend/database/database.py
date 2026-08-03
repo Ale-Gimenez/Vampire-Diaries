@@ -2,10 +2,6 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-# connect_timeout evita que a conexão fique travada para sempre, sem
-# nenhum erro, caso o MySQL não responda por algum motivo (serviço parado,
-# porta errada, firewall etc). Com isso, em vez de travar, vai estourar
-# um erro claro em até 10 segundos.
 print("[database.py] Conectando ao MySQL em localhost:3306...", flush=True)
 engine_temp = create_engine(
     "mysql+pymysql://root:root@localhost:3306",
